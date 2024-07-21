@@ -1,9 +1,9 @@
 # The Vision
 
-The GOSPL project outlined the structure of a package as a folder that follow the following structure:
+The GOSPL collection outlined the structure of a "project" as a folder that has the following structure:
 
 ```
-.
+mypackage
 ├── auto/     ;;; Added to -popautolist- when package is loaded.
 ├── docs/     ;;; Documentation added to -veddoclist- when package is loaded.
 ├── help/     ;;; User how-to files added to -vedhelplist- when package is loaded.
@@ -14,6 +14,7 @@ The GOSPL project outlined the structure of a package as a folder that follow th
 ├── src/      ;;; Source code files added to -vedsrclist- when the project is loaded.
 └── teach/    ;;; Tutorial files added to -vedteachlist- when the project is loaded.
 ```
+
 
 
 
