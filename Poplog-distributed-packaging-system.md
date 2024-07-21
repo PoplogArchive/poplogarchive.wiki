@@ -54,6 +54,7 @@ using PACKAGE = URL;
 # Same as: using from PACKAGE = URL; 
 
 # Registers the package and performs the base load i.e. without any additional libraries.
+# This is useful when the users $poplib/init.p registers the packages without any loading.
 using PACKAGE;
 # Same as: using PACKAGE from PACKAGE;
 
