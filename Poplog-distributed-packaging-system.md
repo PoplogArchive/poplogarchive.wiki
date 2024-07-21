@@ -4,15 +4,15 @@ The GOSPL collection outlined the structure of a "package/project" as a folder t
 
 ```
 mypackage
-├── auto/     ;;; Added to -popautolist- when package is loaded.
-├── docs/     ;;; Documentation added to -veddoclist- when package is loaded.
-├── help/     ;;; User how-to files added to -vedhelplist- when package is loaded.
-├── include/  ;;; Include files, added to -popincludelist- when the project is loaded.
-├── init.p    ;;; Initialization file, loaded immediately the project is loaded.
-├── lib/      ;;; Optional libraries added to -popuseslist- when the project is loaded.
-├── ref/      ;;; Reference documentation added to -vedreflist- when the project is loaded.
-├── src/      ;;; Source code files added to -vedsrclist- when the project is loaded.
-└── teach/    ;;; Tutorial files added to -vedteachlist- when the project is loaded.
+├── auto/     ;;; Added to -popautolist- when package is registered.
+├── docs/     ;;; Documentation added to -veddoclist- when package is registered.
+├── help/     ;;; User how-to files added to -vedhelplist- when package is registered.
+├── include/  ;;; Include files, added to -popincludelist- when the project is registered.
+├── init.p    ;;; Initialization file, part of the base load of the project.
+├── lib/      ;;; Optional libraries added to -popuseslist- when the project is registered.
+├── ref/      ;;; Reference documentation added to -vedreflist- when the project is registered.
+├── src/      ;;; Source code files added to -vedsrclist- when the project is registered.
+└── teach/    ;;; Tutorial files added to -vedteachlist- when the project is registered.
 ```
 
 This left several gaps:
@@ -31,7 +31,7 @@ Packages are folders (sub-paths) within git repositories in the above format. A 
 ;;; Format
 using LIB, ... from PACKAGE = URL;
 
-;;; Example
+;;; Examples
 using named_args from gospl_pop11 = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
 ```
 
@@ -40,12 +40,27 @@ This performs the following jobs:
 - It verifies that this on a list of approved repos or requires the user to approve it.
 - Checks the user's cache (in $poplib) for a matching git repo.
 - If it is not present in the cache it clones the repo (with depth 1) into the cache.
-- Then it registers the local name (e.g. `gospl_pop11`) for subsequent use.
+- Then it registers the package name (e.g. `gospl_pop11`) for subsequent use.
+- The paths are extended.
 - Then it performs the initial load of the package (i.e. extends paths and loads init.p)
 - For each of the named libraries, it checks they are available in the lib folder and loads them.
   - During these loads, these libraries are guaranteed to be at the front of the search lists.
 
+Abbreviated versions are available for common scenarios. The most important of which are:
 
+```
+# Simply registers the package with a local name. Base load is not performed.
+using PACKAGE = URL;
+# Same as: using from PACKAGE = URL; 
+
+# Registers the package and performs the base load i.e. without any additional libraries.
+using PACKAGE;
+# Same as: using PACKAGE from PACKAGE;
+
+# Or a combination of the above.
+using PACKAGE from URL; 
+# Same as: using PACKAGE from PACKAGE = URL;
+```
 
 # The Vision
 
