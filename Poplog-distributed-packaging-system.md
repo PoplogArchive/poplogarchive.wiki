@@ -3,7 +3,7 @@
 The GOSPL collection outlined the structure of a "package/project" as a folder that has the following structure:
 
 ```
-mypackage
+mypackage     ;;; Name of package.
 ├── auto/     ;;; Added to -popautolist- when package is registered.
 ├── docs/     ;;; Documentation added to -veddoclist- when package is registered.
 ├── help/     ;;; User how-to files added to -vedhelplist- when package is registered.
@@ -22,6 +22,8 @@ This left several gaps:
 - Adding a project does not load any libraries, only extends the search paths, requiring a second step to get anything done.
 - Libraries are loaded via the search-paths and hence form a single flat name space, which fails "if one why not many" test.
 - There is no meaningful way to version projects.
+- Normally you want libraries to load quietly and only once but only -uses- does this and relies on the library name being bound to a top-level variable identifier, which makes no sense.
+- Aaron Sloman's package format is similar but stutters the package name (`mypackage/mypackage.p`) rather than use a fixed name (`mypackage/init.p`).
 
 # The Plan
 
@@ -63,6 +65,12 @@ using PACKAGE from URL;
 # Same as: using PACKAGE from PACKAGE = URL;
 ```
 
+N.B. Another alternative should be that the URL a file path.
+
 # The Vision
+
+TO BE DONE
+
+
 
 
