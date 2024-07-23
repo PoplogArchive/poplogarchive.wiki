@@ -52,33 +52,45 @@ This performs the following jobs:
 - Load
   - For each of the named libraries, it checks they are available in the lib folder and loads them.
   - During these loads, these libraries are guaranteed to be at the front of the search lists.
+  - Named libraries can alternatively be put into a separate `mod` folder.
+    - They can only be loaded by `using` statements
+    - They GOT HERE ...
 
 ## Alternatives
 
 Abbreviated versions are available for common scenarios. The most important of which are:
 
 ```
-# Simply registers a package with a local name. Base load is not performed.
+;;; Simply registers a package with a local name. Base load is not performed.
 using:url PACKAGE = URL;
 
-# Registers the package and performs the base load i.e. without any additional libraries.
-# This is useful when the users's $poplib/init.p registers the packages previously
+;;; Registers the package and performs the base load i.e. without any additional libraries.
+;;; This is useful when the users's $poplib/init.p registers the packages previously
 using PACKAGE;
 
-# Or a combination of the above.
+;;; Or a combination of the above.
 using PACKAGE = URL; 
 ```
 
 ## Local file paths
 
-Although you can use a file based URL (e.g. `file:///usr/local/poplog/poplocal/`) it is more useful to explicitly load from a path. This also performs the expansion of environment variables.
+Although you can use a file based URL (e.g. `file:///usr/local/poplog/poplocal/`) it is more useful to explicitly load from a path. This allows relative paths and also performs the expansion of environment variables.
 
 ```
 using:filepath PACKAGE = FILE_PATH;
 ;;; e.g. using:filepath poplocal = '$poplocal/local';
 ``` 
 
+## Package paths
 
+A package name can be a dotted path e.g.
+
+```
+using:url gospl = 'https://github.com/sfkleach/gospl';
+using ctbrackets from gospl.pop11;
+```
+
+In this scenario, each step on the path is a package that includes a registry file that describes where the next packages are to be found. Typically the registry is expected to be a JSON file that maps names into URLs.
 
 
 
