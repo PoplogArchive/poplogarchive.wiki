@@ -27,6 +27,8 @@ This left several gaps:
 
 # The Plan
 
+## Main form
+
 Packages are folders (sub-paths) within git repositories in the above format. A new Pop-11 keyword `using` is the gateway to utilising these remote packages. The main form looks like this:
 
 ```
@@ -39,37 +41,43 @@ using named_args from gospl_pop11 = 'https://github.com/sfkleach/GOSPL/gospl/pro
 
 This performs the following jobs:
 
-- It verifies that this on a list of approved repos or requires the user to approve it.
-- Checks the user's cache (in $poplib) for a matching git repo.
-- If it is not present in the cache it clones the repo (with depth 1) into the cache.
-- Then it registers the package name (e.g. `gospl_pop11`) for subsequent use.
-- The paths are extended.
-- Then it performs the initial load of the package (i.e. extends paths and loads init.p)
-- For each of the named libraries, it checks they are available in the lib folder and loads them.
+- Registration
+  - It verifies that this on a list of approved repos or requires the user to approve it.
+  - Checks the user's cache (in $poplib) for a matching git repo.
+  - If it is not present in the cache it clones the repo (with depth 1) into the cache.
+  - Then it registers the package name (e.g. `gospl_pop11`) for subsequent use.
+- Base Load
+  - The paths are extended.
+  - Then it performs the initial load of the package (i.e. extends paths and loads init.p)
+- Load
+  - For each of the named libraries, it checks they are available in the lib folder and loads them.
   - During these loads, these libraries are guaranteed to be at the front of the search lists.
+
+## Alternatives
 
 Abbreviated versions are available for common scenarios. The most important of which are:
 
 ```
-# Simply registers the package with a local name. Base load is not performed.
-using PACKAGE = URL;
-# Same as: using from PACKAGE = URL; 
+# Simply registers a package with a local name. Base load is not performed.
+using:url PACKAGE = URL;
 
 # Registers the package and performs the base load i.e. without any additional libraries.
-# This is useful when the users $poplib/init.p registers the packages without any loading.
+# This is useful when the users's $poplib/init.p registers the packages previously
 using PACKAGE;
-# Same as: using PACKAGE from PACKAGE;
 
 # Or a combination of the above.
-using PACKAGE from URL; 
-# Same as: using PACKAGE from PACKAGE = URL;
+using PACKAGE = URL; 
 ```
 
-N.B. Another alternative should be that the URL a file path.
+## Local file paths
 
-# The Vision
+Although you can use a file based URL (e.g. `file:///usr/local/poplog/poplocal/`) it is more useful to explicitly load from a path. This also performs the expansion of environment variables.
 
-TO BE DONE
+```
+using:filepath PACKAGE = FILE_PATH;
+;;; e.g. using:filepath poplocal = '$poplocal/local';
+``` 
+
 
 
 
