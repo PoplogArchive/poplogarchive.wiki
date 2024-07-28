@@ -29,12 +29,14 @@ The two personal research folders (~axs & cogaff) will probably not be retained 
 
 # Management
 
-To coordinate the website at https://poplogarchive.getpoplog.org/ with these standalone project repos, I simply clone them into the relevant place (using a [`just`](https://github.com/casey/just) recipe) and keep them up to date with another recipe.
+To coordinate the website at https://poplogarchive.getpoplog.org/ with these standalone project repos, I simply clone them into the relevant place (using a [`just`](https://github.com/casey/just) recipe) and keep them up to date with another recipe. To prevent the parent git repo being confused about these sub-repos I choose to mask them out using `.gitignore`. 
+
+Reflection: Obviously I could have used submodules but I chose not to do that, I am confident that the standalone projects deserve individual homes. But there's too much remaining material to be confident how it needs to be managed. I am only using git to manage that in order to track changes and reduce the risk of hard-to-undo command-line blunders.
 
 
 # Backups
 
-* At the present time, to keep hosting costs to a minimum, the original copies that were transferred to myself are retained in my personal OneDrive. This is less than ideal but over time more of this material will be moved to GitHub, which is a much better long term home. 
+At the present time, to keep hosting costs to a minimum, the original copies that were transferred are now retained in my personal OneDrive. This is less than ideal but over time more of this material will be moved to GitHub, which is a much better long term home. 
 
 
 
