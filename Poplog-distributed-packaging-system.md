@@ -54,6 +54,7 @@ This performs the following jobs:
   - During these loads, these libraries are guaranteed to be at the front of the search lists.
   - Named libraries can alternatively be put into a separate `mod` folder.
     - Libraries in the `mod` folder can only be loaded by `using` statements
+    - But their code should be findable with a simple ved command.
 
 ## Alternatives
 
