@@ -1,4 +1,4 @@
-Welcome to the Poplog Archive wiki, which can be viewed in its full glory [here](https://poplogarchive.getpoplog.org).
+Welcome to the Poplog Archive wiki. The archive itself is primarily available as a [website](https://poplogarchive.getpoplog.org).
 
 # Origin of the Archive
 
