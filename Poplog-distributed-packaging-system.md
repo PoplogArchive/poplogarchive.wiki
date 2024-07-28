@@ -53,8 +53,7 @@ This performs the following jobs:
   - For each of the named libraries, it checks they are available in the lib folder and loads them.
   - During these loads, these libraries are guaranteed to be at the front of the search lists.
   - Named libraries can alternatively be put into a separate `mod` folder.
-    - They can only be loaded by `using` statements
-    - They GOT HERE ...
+    - Libraries in the `mod` folder can only be loaded by `using` statements
 
 ## Alternatives
 
