@@ -8,7 +8,7 @@ The primary focus of the archive is [Poplog](https://en.wikipedia.org/wiki/Poplo
 
 # Structure of the Archive
 
-* `~axs/`: Aaron's personal research folder
-* `cogaff/`: Aaron's Cognition and Affect research folder
-* [`paradigms/`](/GetPoplog/paradigms), [`popracer/](/GetPoplog/popracer)`, [`Scheme`](/GetPoplog/Scheme), [`examples`](/GetPoplog/examples), ...: standalone projects that are now mastered in GitHub 
-
+* `~axs/`: Aaron's personal research folder, originally from https://www.cs.bham.ac.uk/~axs/
+* `cogaff/`: Aaron's Cognition and Affect research folder, originally from https://www.cs.bham.ac.uk/research/projects/cogaff
+* [`paradigms_lectures/`](/GetPoplog/paradigms_lectures), [`popracer/`](/GetPoplog/popracer), [`Scheme`](/GetPoplog/Scheme), [`examples`](/GetPoplog/examples), ...: standalone projects that are now mastered in GitHub, extracted from https://www.cs.bham.ac.uk/research/projects/poplog.
+* Everything else that was originally from https://www.cs.bham.ac.uk/research/projects/poplog.
