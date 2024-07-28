@@ -12,3 +12,29 @@ The primary focus of the archive is [Poplog](https://en.wikipedia.org/wiki/Poplo
 * `cogaff/`: Aaron's Cognition and Affect research folder, originally from https://www.cs.bham.ac.uk/research/projects/cogaff
 * [`paradigms_lectures/`](/GetPoplog/paradigms_lectures), [`popracer/`](/GetPoplog/popracer), [`Scheme`](/GetPoplog/Scheme), [`examples`](/GetPoplog/examples), ...: standalone projects that are now mastered in GitHub, extracted from https://www.cs.bham.ac.uk/research/projects/poplog.
 * Everything else that was originally from https://www.cs.bham.ac.uk/research/projects/poplog.
+
+# Plans
+
+It is my intention to move the standalone projects, of which there are many, into GitHub under the https://github.com/GetPoplog organisation, where it is possible to invite people (including the originators) to help manage this material. So far I have proved the concept with 4 of the projects. There are approximately two dozen more to go.
+
+Beyond that, it is my intention to add a simple packaging system to the base Poplog system that will:
+
+ 1. Allow people to dynamically pull packages from any git repository. Target date: end of August 2024.
+ 2. Mean that the packages can be hosted entirely in GitHub. Target date: end of year, 2024.
+ 3. And that the packages can be removed from the website and the distribution system. Target date: end of March 2024.
+
+The rest of the material from https://www.cs.bham.ac.uk/research/projects/poplog is being managed in another GitHub repository. At the moment only a minority of material is being tracked. I will add to this repo step-by-step so that duplicates and obsolete material is winnowed out.
+
+The two personal research folders (~axs & cogaff) will probably not be retained in GetPoplog, as they are thematically different. The likely long-term future is to find an alternative Git host, with agreement from the providers, or to self-host a Git service and rely on collaborators co-hosting the material.
+
+# Management
+
+To coordinate the website at https://poplogarchive.getpoplog.org/ with these standalone project repos, I simply clone them into the relevant place (using a [`just`](https://github.com/casey/just) recipe) and keep them up to date with another recipe.
+
+
+# Backups
+
+* At the present time, to keep hosting costs to a minimum, the original copies that were transferred to myself are retained in my personal OneDrive. This is less than ideal but over time more of this material will be moved to GitHub, which is a much better long term home. 
+
+
+
