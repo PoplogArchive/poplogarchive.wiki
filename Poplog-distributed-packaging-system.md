@@ -33,10 +33,10 @@ Packages are folders (sub-paths) within git repositories in the above format. A 
 
 ```
 ;;; Format
-using LIB, ... from PACKAGE = URL;
+using LIB, ... from [PACKAGE...] = URL;
 
 ;;; Examples
-using named_args from gospl_pop11 = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
+using named_args from [gospl.pop11] = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
 ```
 
 This performs the following jobs:
@@ -61,36 +61,38 @@ This performs the following jobs:
 Abbreviated versions are available for common scenarios. The most important of which are:
 
 ```
-;;; Simply registers a package with a local name. Base load is not performed.
-using:url PACKAGE = URL;
-
-;;; Registers the package and performs the base load i.e. without any additional libraries.
+;;; Performs the base load i.e. without any additional libraries.
 ;;; This is useful when the users's $poplib/init.p registers the packages previously
-using PACKAGE;
+using [PACKAGE];
 
-;;; Or a combination of the above.
-using PACKAGE = URL; 
+;;; Registers the package and performs the base load.
+using [PACKAGE] = URL; 
 ```
+
+In addition you may just want to register a path with a package:
+
+```
+[PACKAGE].pop_package_origin <- URL;
+```
+
+
+## Package paths
+
+A package name is a list of words.
+
+```
+using gospl = 'https://github.com/sfkleach/gospl';
+using ctbrackets from [gospl.pop11];
+```
+
+In this scenario, each step on the path is a package that includes a registry file that describes where the next packages are to be found. Typically the registry is expected to be a JSON file that maps names into URLs.
 
 ## Local file paths
 
 Although you can use a file based URL (e.g. `file:///usr/local/poplog/poplocal/`) it is more useful to explicitly load from a path. This allows relative paths and also performs the expansion of environment variables.
 
 ```
-using:filepath PACKAGE = FILE_PATH;
-;;; e.g. using:filepath poplocal = '$poplocal/local';
+[PACKAGE].pop_package_origin = FILE_PATH;
 ``` 
-
-## Package paths
-
-A package name can be a dotted path e.g.
-
-```
-using:url gospl = 'https://github.com/sfkleach/gospl';
-using ctbrackets from gospl.pop11;
-```
-
-In this scenario, each step on the path is a package that includes a registry file that describes where the next packages are to be found. Typically the registry is expected to be a JSON file that maps names into URLs.
-
 
 
