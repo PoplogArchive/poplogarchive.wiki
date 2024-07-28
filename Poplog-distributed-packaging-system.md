@@ -36,7 +36,7 @@ Packages are folders (sub-paths) within git repositories in the above format. A 
 using LIB, ... from [PACKAGE...] = URL;
 
 ;;; Examples
-using named_args from [gospl.pop11] = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
+using named_args from [pop11.gospl] = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
 ```
 
 This performs the following jobs:
@@ -78,11 +78,11 @@ In addition you may just want to register a path with a package:
 
 ## Package paths
 
-A package name is a list of words.
+A package name is a list of words which are separated by dots. The most specific name comes first and the most general name comes last (same as domain names).
 
 ```
-using gospl = 'https://github.com/sfkleach/gospl';
-using ctbrackets from [gospl.pop11];
+[gospl].pop_package_origin = 'https://github.com/sfkleach/gospl';
+using ctbrackets from [pop11.gospl];
 ```
 
 In this scenario, each step on the path is a package that includes a registry file that describes where the next packages are to be found. Typically the registry is expected to be a JSON file that maps names into URLs.
