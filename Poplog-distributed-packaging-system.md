@@ -36,7 +36,7 @@ Packages are folders (sub-paths) within git repositories in the above format. A 
 using LIB, ... from [PACKAGE...] = URL;
 
 ;;; Examples
-using named_args from [pop11.gospl] = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
+using named_args from [pop11 gospl] = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
 ```
 
 This performs the following jobs:
