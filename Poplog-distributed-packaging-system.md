@@ -65,14 +65,14 @@ Abbreviated versions are available for common scenarios. The most important of w
 ;;; This is useful when the users's $poplib/init.p registers the packages previously
 using [PACKAGE];
 
-;;; Registers the package and performs the base load.
-using [PACKAGE] = URL; 
+;;; For example.
+using [tinyglobe gospl];
 ```
 
 In addition you may just want to register a path with a package:
 
 ```
-[PACKAGE].pop_package_origin <- URL;
+[popracer].pop_package_origin <- 'https://github.com/getpoplog/popracer;
 ```
 
 
@@ -82,7 +82,7 @@ A package name is a list of words which are separated by dots. The most specific
 
 ```
 [gospl].pop_package_origin = 'https://github.com/sfkleach/gospl';
-using ctbrackets from [pop11.gospl];
+using ctbrackets from [pop11 gospl];
 ```
 
 In this scenario, each step on the path is a package that includes a registry file that describes where the next packages are to be found. Typically the registry is expected to be a JSON file that maps names into URLs.
