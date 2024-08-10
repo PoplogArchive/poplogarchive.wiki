@@ -67,10 +67,17 @@ We add a single `using` statement:
 ;;; Created: Sat 10 Aug 17:17:25 UTC 2024
 ;;; Author: Stephen Leach
 
-using ctbrackets from pop11.gospl;
+using ctbrackets in pop11 from gospl;
 ```
 
+We load that file and a couple of informational messages are printed out:
 
+```
+;;; DOWNLOADING FOLDER gospl/project_collection/pop11 FROM https://github.com/sfkleach/GOSPL
+;;; DOWNLOADED PACKAGE pop11 INTO $poplib/.cache/https%3A%2F%2Fgithub.com%2Fsfkleach%2FGOSPL/gospl%2Fproject_collection%2Fpop11
+;;; LOADING FILE init.p PACKAGE pop11 
+;;; LOADING LIB ctbrackets
+```
 
 
 
