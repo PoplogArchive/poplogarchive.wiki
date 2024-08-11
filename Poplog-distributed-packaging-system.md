@@ -115,11 +115,11 @@ As I progress my project, I think it is a good idea to pin down the versions of 
 ;;; Trace the activity of the using syntax.
 syspr -> pop_using_trace;
 
-using ctbrackets from gospl.pop11 [1 2 ??];          ;;; Any 1.2.* version.
-using dict from getpoplog [2 ?x>=3 ??];              ;;; Any 2.* version from 2.3 onwards.
+using ctbrackets from gospl.pop11 version 1.2 ..< 1.3;          ;;; Any 1.2.* version.
+using dict from getpoplog version 2.3 ... latest;               ;;; Any 2.* version from 2.3 onwards.
 ```
 
-By adding in the versions, this does mean that there can be a conflict when I load other projects that have versions specified. I can fix this either by specifying a version that is compatible or by overriding the version (which will generate a warning).
+By adding in the versions, this does mean that there can be a conflict when I load other projects that have versions specified. Because the first one that is loaded wins, I can fix this either by specifying a version that is compatible or by overriding the version (which will generate a warning).
 
 ```
 ;;; Project: shazam
@@ -130,9 +130,7 @@ By adding in the versions, this does mean that there can be a conflict when I lo
 syspr -> pop_using_trace;
 
 using ctbrackets from gospl.pop11 [1 2 ??];      ;;; Any 1.2.* version.
-
-@force_version
-using dict from getpoplog;                       ;;; Force the latest version.
+using dict from getpoplog version latest;        ;;; Force the latest version.
 ```
 
 
