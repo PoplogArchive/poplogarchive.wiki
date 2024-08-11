@@ -67,7 +67,7 @@ We add a single `using` statement:
 ;;; Created: Sat 10 Aug 17:17:25 UTC 2024
 ;;; Author: Stephen Leach
 
-using ctbrackets in [gospl pop11];
+using ctbrackets in gospl.pop11;
 ```
 
 We load that file and a couple of informational messages are printed out:
@@ -79,7 +79,7 @@ We load that file and a couple of informational messages are printed out:
 ;;; LOADING LIB ctbrackets
 ```
 
-Nice! The GOSPL collection is already known to the system, so it was able to discover the 
+Nice! The GOSPL collection is already known to the system, so it was able to discover the `gospl.pop11` package, acquire the sources, load the base package and then load the ctbrackets library.
 
 
 # The Plan
