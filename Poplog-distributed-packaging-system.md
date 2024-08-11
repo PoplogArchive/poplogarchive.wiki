@@ -67,7 +67,10 @@ We add a single `using` statement:
 ;;; Created: Sat 10 Aug 17:17:25 UTC 2024
 ;;; Author: Stephen Leach
 
-using ctbrackets in gospl.pop11;
+;;; Trace the activity of the using syntax.
+syspr -> pop_using_trace; 
+
+using ctbrackets from gospl.pop11;
 ```
 
 We load that file and a couple of informational messages are printed out:
@@ -75,12 +78,46 @@ We load that file and a couple of informational messages are printed out:
 ```
 ;;; DOWNLOADING FOLDER gospl/project_collection/pop11 FROM https://github.com/sfkleach/GOSPL
 ;;; DOWNLOADED PACKAGE pop11 INTO $poplib/.cache/https%3A%2F%2Fgithub.com%2Fsfkleach%2FGOSPL/gospl%2Fproject_collection%2Fpop11
-;;; LOADING FILE init.p PACKAGE gospl.pop11 
+;;; LOADING FILE init.p FROM PACKAGE gospl.pop11 VERSION 1.2.0
 ;;; LOADING LIB ctbrackets
 ```
 
 Nice! The GOSPL collection is already known to the system, so it was able to discover the `gospl.pop11` package, acquire the sources, load the base package and then load the ctbrackets library.
 
+I also want to use the `dict` library from the GetPoplog package. By contrast with GOSPL, the GetPoplog package is part of the GetPoplog distribution, which I used to install Poplog. I extend my `shazam/init.p` to look like this:
+
+```
+;;; Project: shazam
+;;; Created: Sat 10 Aug 17:17:25 UTC 2024
+;;; Author: Stephen Leach
+
+;;; Trace the activity of the using syntax.
+syspr -> pop_using_trace;
+
+using ctbrackets from gospl.pop11;
+using dict from getpoplog;
+```
+
+Now when I reload the file I see these messages:
+
+```
+;;; LOAD FILE init.p FROM PACKAGE getpoplog VERSION 2.7.1
+;;; LOAD LIB dict
+```
+
+As I progress my project, I think it is a good idea to pin down the versions of the packages that I am using. So I revise my `shazam/init.p` as follows. Note that I use the Pop-11 matcher syntax (slightly extended to support comparison operators).
+
+```
+;;; Project: shazam
+;;; Created: Sat 10 Aug 17:17:25 UTC 2024
+;;; Author: Stephen Leach
+
+;;; Trace the activity of the using syntax.
+syspr -> pop_using_trace;
+
+using ctbrackets from gospl.pop11 [1 2 ??];          ;;; Any 1.2.* version.
+using dict from getpoplog [2 ?x>=3 ??];              ;;; Any 2.* version from 2.3 onwards.
+```
 
 # The Plan
 
