@@ -119,6 +119,24 @@ using ctbrackets from gospl.pop11 [1 2 ??];          ;;; Any 1.2.* version.
 using dict from getpoplog [2 ?x>=3 ??];              ;;; Any 2.* version from 2.3 onwards.
 ```
 
+By adding in the versions, this does mean that there can be a conflict when I load other projects that have versions specified. I can fix this either by specifying a version that is compatible or by overriding the version (which will generate a warning).
+
+```
+;;; Project: shazam
+;;; Created: Sat 10 Aug 17:17:25 UTC 2024
+;;; Author: Stephen Leach
+
+;;; Trace the activity of the using syntax.
+syspr -> pop_using_trace;
+
+using ctbrackets from gospl.pop11 [1 2 ??];      ;;; Any 1.2.* version.
+
+@force_version
+using dict from getpoplog;                       ;;; Force the latest version.
+```
+
+
+
 # The Plan
 
 ## Main form
