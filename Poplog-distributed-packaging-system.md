@@ -1,3 +1,5 @@
+WORK IN PROGRESS!
+
 # The Itch
 
 The GOSPL collection outlined the structure of a "package/project" as a folder that has the following structure:
