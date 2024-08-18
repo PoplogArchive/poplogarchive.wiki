@@ -1,0 +1,3 @@
+The Poplog Archive contains ~20 standalone projects which would most naturally be hosted in a public repository such as GitHub. As part of taking on the Poplog Archive, we are actively transferring as many projects as makes sense into GitHub as part of the GetPoplog organisation (in order to share ownership). Because these projects are typically independent we are choosing to host them as individual repos rather than folders in a single mono-repo.
+
+This wiki page documents the process of transferring one of the standalone projects, namely Abbott3 by [Steve Allen](https://www.curiousdog.org/Steve/index.htm), into a [git repo](https://github.com/GetPoplog/abbott).
