@@ -27,7 +27,7 @@ This left several gaps:
 - Normally you want libraries to load quietly and only once but only -uses- does this and relies on the library name being bound to a top-level variable identifier, which clutters up the global name space.
 - Aaron Sloman's package format is similar but stutters the package name (`mypackage/mypackage.p`) rather than use a fixed name (`mypackage/init.p`).
 
-# The Vision
+# The Scratch
 
 Today I plan on starting a new project called Shazam! To get the ball rolling, I create an initial project folder structure using the `poplog init` command.
 
