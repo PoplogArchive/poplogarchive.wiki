@@ -136,79 +136,9 @@ using ctbrackets from gospl.pop11 version 1.2 ..< 1.3;  ;;; Any 1.2.* version.
 dlet pop_using_force_version = true                     ;;; Force the latest version using dynamic local syntax.
 in
     using dict from getpoplog version latest;           
-enddlet
+enddlet;
 ```
 
 
-
-# The Plan
-
-## Main form
-
-Packages are folders (sub-paths) within git repositories in the above format. A new Pop-11 keyword `using` is the gateway to utilising these remote packages. The main form looks like this:
-
-```
-;;; Format
-using LIB, ... from [PACKAGE...] = URL;
-
-;;; Examples
-using named_args from [pop11 gospl] = 'https://github.com/sfkleach/GOSPL/gospl/project-collection/pop11';
-```
-
-This performs the following jobs:
-
-- Registration
-  - It verifies that this on a list of approved repos or requires the user to approve it.
-  - Checks the user's cache (in $poplib) for a matching git repo.
-  - If it is not present in the cache it clones the repo (with depth 1) into the cache.
-  - Then it registers the package name (e.g. `gospl_pop11`) for subsequent use.
-- Base Load
-  - The paths are extended.
-  - Then it performs the initial load of the package (i.e. extends paths and loads init.p)
-- Load
-  - For each of the named libraries, it checks they are available in the lib folder and loads them.
-  - During these loads, these libraries are guaranteed to be at the front of the search lists.
-  - Named libraries can alternatively be put into a separate `mod` folder.
-    - Libraries in the `mod` folder can only be loaded by `using` statements
-    - But their code should be findable with a simple ved command.
-
-## Alternatives
-
-Abbreviated versions are available for common scenarios. The most important of which are:
-
-```
-;;; Performs the base load i.e. without any additional libraries.
-;;; This is useful when the users's $poplib/init.p registers the packages previously
-using [PACKAGE];
-
-;;; For example.
-using [tinyglobe gospl];
-```
-
-In addition you may just want to register a path with a package:
-
-```
-[popracer].pop_package_origin <- 'https://github.com/getpoplog/popracer;
-```
-
-
-## Package paths
-
-A package name is a list of words which are separated by dots. The most specific name comes first and the most general name comes last (same as domain names).
-
-```
-[gospl].pop_package_origin = 'https://github.com/sfkleach/gospl';
-using ctbrackets from [pop11 gospl];
-```
-
-In this scenario, each step on the path is a package that includes a registry file that describes where the next packages are to be found. Typically the registry is expected to be a JSON file that maps names into URLs.
-
-## Local file paths
-
-Although you can use a file based URL (e.g. `file:///usr/local/poplog/poplocal/`) it is more useful to explicitly load from a path. This allows relative paths and also performs the expansion of environment variables.
-
-```
-[PACKAGE].pop_package_origin = FILE_PATH;
-``` 
 
 
