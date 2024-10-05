@@ -38,5 +38,8 @@ Reflection: Obviously I could have used submodules but I chose not to do that, I
 
 At the present time, to keep hosting costs to a minimum, the original copies that were transferred are now retained in my personal OneDrive. This is less than ideal but over time more of this material will be moved to GitHub, which is a much better long term home. 
 
+# Current Implementation
+
+![image](https://github.com/user-attachments/assets/1f9aa4d8-5641-4bba-88a3-8d6d90983360)
 
 
